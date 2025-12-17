@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<!-- Vincula el CSS principal -->
+<link rel="stylesheet" th:href="@{/estilos.css}">
+<title>Gestión de Pedidos</title>
+</head>
+<body>
+
+<h1>Gestión de Pedidos</h1>
+
+<!-- Formulario para crear un pedido -->
+<form th:action="@{/web/pedidos}" method="post">
+    <input type="text" name="nombreCliente" placeholder="Nombre" required>
+    <input type="text" name="contactoCliente" placeholder="Contacto" required>
+    <input type="number" name="montoTotal" placeholder="Monto total" required>
+    <button type="submit">Crear Pedido</button>
+</form>
+
+<!-- Tabla de pedidos -->
+<table border="1">
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Cliente</th>
+    <th>Contacto</th>
+    <th>Monto</th>
+    <th>Estado</th>
+    <th>Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="pedido : ${pedidos}">
+    <td th:text="${pedido.id}"></td>
+    <td th:text="${pedido.nombreCliente}"></td>
+    <td th:text="${pedido.contactoCliente}"></td>
+    <td th:text="${pedido.montoTotal}"></td>
+    <td th:text="${pedido.estado}"></td>
+    <td>
+        <!-- Botones según el estado actual -->
+        <form th:if="${pedido.estado == 'CREADO'}"
+              th:action="@{/web/pedidos/{id}/estado(id=${pedido.id})}"
+              method="post">
+            <input type="hidden" name="estado" value="CONFIRMADO">
+            <button>Confirmar</button>
+        </form>
+
+        <form th:if="${pedido.estado == 'CREADO'}"
+              th:action="@{/web/pedidos/{id}/estado(id=${pedido.id})}"
+              method="post">
+            <input type="hidden" name="estado" value="CANCELADO">
+            <button>Cancelar</button>
+        </form>
+
+        <form th:if="${pedido.estado == 'CONFIRMADO'}"
+              th:action="@{/web/pedidos/{id}/estado(id=${pedido.id})}"
+              method="post">
+            <input type="hidden" name="estado" value="ENVIADO">
+            <button>Enviar</button>
+        </form>
+
+        <form th:if="${pedido.estado == 'ENVIADO'}"
+              th:action="@{/web/pedidos/{id}/estado(id=${pedido.id})}"
+              method="post">
+            <input type="hidden" name="estado" value="ENTREGADO">
+            <button>Entregar</button>
+        </form>
+
+        <form th:if="${pedido.estado == 'ENVIADO'}"
+              th:action="@{/web/pedidos/{id}/estado(id=${pedido.id})}"
+              method="post">
+            <input type="hidden" name="estado" value="DEVUELTO">
+            <button>Devolver</button>
+        </form>
+    </td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>
